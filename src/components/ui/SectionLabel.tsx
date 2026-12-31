@@ -15,7 +15,7 @@ export function SectionLabel({
     <div
       className={cn(
         "inline-flex items-center gap-2.5 font-display text-[11px] font-medium uppercase tracking-[0.16em]",
-        tone === "dark" ? "text-bg-primary/70" : "text-text-secondary",
+        tone === "dark" ? "text-text-contrast/70" : "text-text-secondary",
         className
       )}
     >
@@ -23,7 +23,7 @@ export function SectionLabel({
         aria-hidden="true"
         className={cn(
           "inline-block h-1.5 w-1.5 shrink-0",
-          tone === "dark" ? "bg-accent-lime" : "bg-text-primary"
+          tone === "dark" ? "bg-accent-contrast" : "bg-text-primary"
         )}
       />
       <span>{text}</span>

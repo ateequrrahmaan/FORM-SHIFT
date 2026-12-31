@@ -1,13 +1,26 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="light"] {
   --bg-primary: #f2f0e9;
   --text-primary: #171816;
-  --accent-lime: #d2ff50;
-  --text-secondary: #777870;
+  --accent-lime: #b9e83d;
+  --text-secondary: #686961;
   --border-hairline: #d7d5cc;
-  --bg-dark: #171816;
-  --surface-white: #ffffff;
+  --surface-card: #ffffff;
+  --surface-elevated: #eceae1;
+
+  /* Intentional contrast sections (Contact, Footer, Marquee, Interlude) */
+  --bg-contrast: #171816;
+  --text-contrast: #f2f0e9;
+  --border-contrast: #2f302b;
+  --accent-contrast: #d2ff50;
+  --surface-contrast-card: #1d1e1b;
+
+  /* Cursor & overlay tokens */
+  --cursor-ring: #171816;
+  --cursor-bg-default: #b9e83d;
+  --cursor-accent-ink: #171816;
 
   /* Unified Motion System */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -16,6 +29,32 @@
   --duration-button: 260ms;
   --duration-reveal: 700ms;
   --duration-section: 850ms;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #171816;
+  --text-primary: #f2f0e9;
+  --accent-lime: #d2ff50;
+  --text-secondary: #9a9b92;
+  --border-hairline: #3a3b35;
+  --surface-card: #1f201d;
+  --surface-elevated: #262723;
+
+  /* Deeper charcoal step for Contact, Footer, Marquee, Interlude */
+  --bg-contrast: #10110f;
+  --text-contrast: #f2f0e9;
+  --border-contrast: #2d2e29;
+  --accent-contrast: #d2ff50;
+  --surface-contrast-card: #171816;
+
+  /* Cursor & overlay tokens */
+  --cursor-ring: #f2f0e9;
+  --cursor-bg-default: #d2ff50;
+  --cursor-accent-ink: #171816;
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -24,8 +63,14 @@
   --color-accent-lime: var(--accent-lime);
   --color-text-secondary: var(--text-secondary);
   --color-border-hairline: var(--border-hairline);
-  --color-bg-dark: var(--bg-dark);
-  --color-surface-white: var(--surface-white);
+  --color-bg-dark: var(--bg-contrast);
+  --color-surface-white: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-bg-contrast: var(--bg-contrast);
+  --color-text-contrast: var(--text-contrast);
+  --color-border-contrast: var(--border-contrast);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-surface-contrast-card: var(--surface-contrast-card);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -45,9 +90,37 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Smooth fallback transition when View Transition API is unavailable */
+html.theme-fallback-transition,
+html.theme-fallback-transition body,
+html.theme-fallback-transition header,
+html.theme-fallback-transition section,
+html.theme-fallback-transition footer,
+html.theme-fallback-transition article {
+  transition:
+    background-color 480ms var(--ease-editorial),
+    color 480ms var(--ease-editorial),
+    border-color 480ms var(--ease-editorial);
+}
+
+/* --- Signature Circular Reveal (View Transition API) --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
 ::selection {
   background-color: var(--accent-lime);
-  color: var(--text-primary);
+  color: #171816;
 }
 
 /* --- Hero Coordinated Entrance Keyframes --- */
@@ -194,8 +267,8 @@ body {
 .magnetic-cursor {
   width: 14px;
   height: 14px;
-  background-color: var(--accent-lime);
-  border: 1px solid rgba(23, 24, 22, 0.35);
+  background-color: var(--cursor-bg-default);
+  border: 1px solid color-mix(in srgb, var(--cursor-ring) 35%, transparent);
   transition:
     width 280ms var(--ease-editorial),
     height 280ms var(--ease-editorial),
@@ -207,7 +280,7 @@ body {
 
 .magnetic-cursor-label {
   font-size: 9px;
-  color: var(--text-primary);
+  color: var(--cursor-accent-ink);
   opacity: 0;
   transform: scale(0.85);
   transition:
@@ -219,24 +292,25 @@ body {
   width: 48px;
   height: 48px;
   background-color: transparent;
-  border-color: var(--text-primary);
+  border-color: var(--cursor-ring);
 }
 
 .magnetic-cursor[data-mode="cta"] {
   width: 36px;
   height: 36px;
-  background-color: rgba(210, 255, 80, 0.3);
-  border-color: var(--text-primary);
+  background-color: color-mix(in srgb, var(--accent-lime) 30%, transparent);
+  border-color: var(--cursor-ring);
 }
 
 .magnetic-cursor[data-mode="project"] {
   width: 92px;
   height: 92px;
   background-color: var(--accent-lime);
-  border-color: var(--text-primary);
+  border-color: #171816;
 }
 
 .magnetic-cursor[data-mode="project"] .magnetic-cursor-label {
+  color: #171816;
   opacity: 1;
   transform: scale(1);
 }
@@ -244,13 +318,13 @@ body {
 .magnetic-cursor[data-mode="service"] {
   width: 68px;
   height: 68px;
-  background-color: var(--bg-dark);
-  border-color: var(--accent-lime);
+  background-color: #171816;
+  border-color: var(--accent-contrast);
 }
 
 .magnetic-cursor[data-mode="service"] .magnetic-cursor-label {
   font-size: 15px;
-  color: var(--accent-lime);
+  color: var(--accent-contrast);
   opacity: 1;
   transform: scale(1);
 }

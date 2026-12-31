@@ -151,16 +151,16 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-6 border border-bg-primary/15 bg-bg-dark p-6 sm:p-8 lg:p-10"
+      className="space-y-6 border border-border-contrast bg-surface-contrast-card p-6 sm:p-8 lg:p-10"
     >
       {/* Full Name */}
       <Reveal variant="up" delay={40}>
         <div className="group relative">
           <label
             htmlFor="contact-name"
-            className="block font-display text-[11px] font-medium uppercase tracking-[0.15em] text-bg-primary/80 transition-colors duration-200 group-focus-within:text-accent-lime"
+            className="block font-display text-[11px] font-medium uppercase tracking-[0.15em] text-text-contrast/80 transition-colors duration-200 group-focus-within:text-accent-contrast"
           >
-            Full Name <span className="text-accent-lime">*</span>
+            Full Name <span className="text-accent-contrast">*</span>
           </label>
           <div className="relative mt-2.5">
             <input
@@ -175,15 +175,15 @@ export function ContactForm() {
               aria-describedby={errors.name ? "contact-name-error" : undefined}
               placeholder="Alex Mercer"
               className={cn(
-                "block w-full border bg-transparent px-4 py-3.5 text-base text-bg-primary placeholder:text-bg-primary/35 transition-colors duration-200 focus:outline-none",
+                "block w-full border bg-transparent px-4 py-3.5 text-base text-text-contrast placeholder:text-text-contrast/35 transition-colors duration-200 focus:outline-none",
                 errors.name
                   ? "border-red-400 focus:border-red-400"
-                  : "border-bg-primary/25 focus:border-accent-lime"
+                  : "border-text-contrast/25 focus:border-accent-contrast"
               )}
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-accent-lime transition-transform duration-300 ease-[var(--ease-editorial)] group-focus-within:scale-x-100"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-accent-contrast transition-transform duration-300 ease-[var(--ease-editorial)] group-focus-within:scale-x-100"
             />
           </div>
           {errors.name && (
@@ -203,9 +203,9 @@ export function ContactForm() {
         <div className="group relative">
           <label
             htmlFor="contact-email"
-            className="block font-display text-[11px] font-medium uppercase tracking-[0.15em] text-bg-primary/80 transition-colors duration-200 group-focus-within:text-accent-lime"
+            className="block font-display text-[11px] font-medium uppercase tracking-[0.15em] text-text-contrast/80 transition-colors duration-200 group-focus-within:text-accent-contrast"
           >
-            Email Address <span className="text-accent-lime">*</span>
+            Email Address <span className="text-accent-contrast">*</span>
           </label>
           <div className="relative mt-2.5">
             <input
@@ -222,15 +222,15 @@ export function ContactForm() {
               }
               placeholder="alex@company.com"
               className={cn(
-                "block w-full border bg-transparent px-4 py-3.5 text-base text-bg-primary placeholder:text-bg-primary/35 transition-colors duration-200 focus:outline-none",
+                "block w-full border bg-transparent px-4 py-3.5 text-base text-text-contrast placeholder:text-text-contrast/35 transition-colors duration-200 focus:outline-none",
                 errors.email
                   ? "border-red-400 focus:border-red-400"
-                  : "border-bg-primary/25 focus:border-accent-lime"
+                  : "border-text-contrast/25 focus:border-accent-contrast"
               )}
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-accent-lime transition-transform duration-300 ease-[var(--ease-editorial)] group-focus-within:scale-x-100"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-accent-contrast transition-transform duration-300 ease-[var(--ease-editorial)] group-focus-within:scale-x-100"
             />
           </div>
           {errors.email && (
@@ -250,9 +250,9 @@ export function ContactForm() {
         <div className="group relative">
           <label
             htmlFor="contact-message"
-            className="block font-display text-[11px] font-medium uppercase tracking-[0.15em] text-bg-primary/80 transition-colors duration-200 group-focus-within:text-accent-lime"
+            className="block font-display text-[11px] font-medium uppercase tracking-[0.15em] text-text-contrast/80 transition-colors duration-200 group-focus-within:text-accent-contrast"
           >
-            Message <span className="text-accent-lime">*</span>
+            Message <span className="text-accent-contrast">*</span>
           </label>
           <div className="relative mt-2.5">
             <textarea
@@ -268,15 +268,15 @@ export function ContactForm() {
               }
               placeholder="Tell us about your brand, timeline, and what we can build together."
               className={cn(
-                "block w-full resize-y border bg-transparent px-4 py-3.5 text-base text-bg-primary placeholder:text-bg-primary/35 transition-colors duration-200 focus:outline-none",
+                "block w-full resize-y border bg-transparent px-4 py-3.5 text-base text-text-contrast placeholder:text-text-contrast/35 transition-colors duration-200 focus:outline-none",
                 errors.message
                   ? "border-red-400 focus:border-red-400"
-                  : "border-bg-primary/25 focus:border-accent-lime"
+                  : "border-text-contrast/25 focus:border-accent-contrast"
               )}
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-accent-lime transition-transform duration-300 ease-[var(--ease-editorial)] group-focus-within:scale-x-100"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-accent-contrast transition-transform duration-300 ease-[var(--ease-editorial)] group-focus-within:scale-x-100"
             />
           </div>
           {errors.message && (
@@ -310,11 +310,11 @@ export function ContactForm() {
       {submission.status === "delivered" && (
         <div
           role="status"
-          className="animate-editorial-in flex items-start gap-3 border border-accent-lime/50 bg-accent-lime/10 p-4 text-sm text-bg-primary"
+          className="animate-editorial-in flex items-start gap-3 border border-accent-contrast/50 bg-accent-contrast/10 p-4 text-sm text-text-contrast"
         >
           <CheckCircle2
             aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0 text-accent-lime"
+            className="mt-0.5 h-4 w-4 shrink-0 text-accent-contrast"
           />
           <p>{submission.message}</p>
         </div>
@@ -323,17 +323,17 @@ export function ContactForm() {
       {submission.status === "unconfigured" && (
         <div
           role="status"
-          className="animate-editorial-in flex items-start gap-3 border border-bg-primary/25 bg-bg-primary/5 p-4 text-sm text-bg-primary/90"
+          className="animate-editorial-in flex items-start gap-3 border border-text-contrast/25 bg-text-contrast/5 p-4 text-sm text-text-contrast/90"
         >
           <Info
             aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0 text-accent-lime"
+            className="mt-0.5 h-4 w-4 shrink-0 text-accent-contrast"
           />
           <div className="space-y-2">
             <p>{submission.message}</p>
             <a
               href={submission.mailtoHref}
-              className="inline-block font-display text-xs uppercase tracking-[0.12em] text-accent-lime underline underline-offset-4 transition-colors hover:text-surface-white"
+              className="inline-block font-display text-xs uppercase tracking-[0.12em] text-accent-contrast underline underline-offset-4 transition-colors hover:text-[#f2f0e9]"
             >
               Open in your email client ({studioConfig.email})
             </a>

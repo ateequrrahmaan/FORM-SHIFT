@@ -14,13 +14,13 @@ interface ButtonProps {
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-text-primary text-bg-primary border border-text-primary hover:bg-accent-lime hover:text-text-primary hover:border-text-primary",
+    "bg-text-primary text-bg-primary border border-text-primary hover:bg-accent-lime hover:text-[#171816] hover:border-[#171816]",
   secondary:
     "bg-transparent text-text-primary border border-text-primary/30 hover:border-text-primary hover:bg-surface-white",
   accent:
-    "bg-accent-lime text-text-primary border border-accent-lime hover:bg-surface-white hover:border-surface-white",
+    "bg-accent-contrast text-[#171816] border border-accent-contrast hover:bg-[#f2f0e9] hover:border-[#f2f0e9]",
   "outline-dark":
-    "bg-transparent text-bg-primary border border-bg-primary/30 hover:border-accent-lime hover:text-accent-lime",
+    "bg-transparent text-text-contrast border border-text-contrast/30 hover:border-accent-contrast hover:text-accent-contrast",
 };
 
 export function Button({

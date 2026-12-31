@@ -112,7 +112,7 @@ export function InteractiveMarquee() {
     <div
       ref={wrapperRef}
       aria-label="Studio manifesto"
-      className="group overflow-hidden border-y border-border-hairline bg-bg-dark py-6 text-bg-primary select-none sm:py-8"
+      className="group overflow-hidden border-y border-border-contrast bg-bg-contrast py-6 text-text-contrast select-none sm:py-8"
     >
       {/* Row 1 — Moves Left */}
       <div className="overflow-hidden">
@@ -129,12 +129,12 @@ export function InteractiveMarquee() {
               {PRIMARY_PHRASES.map((phrase) => (
                 <span
                   key={`${copyIdx}-${phrase}`}
-                  className="inline-flex items-center font-display text-[clamp(1.65rem,4vw,3.5rem)] font-bold uppercase tracking-[-0.03em] text-bg-primary transition-colors duration-300 group-hover:text-accent-lime"
+                  className="inline-flex items-center font-display text-[clamp(1.65rem,4vw,3.5rem)] font-bold uppercase tracking-[-0.03em] text-text-contrast transition-colors duration-300 group-hover:text-accent-contrast"
                 >
                   <span className="px-5 sm:px-8">{phrase}</span>
                   <span
                     aria-hidden="true"
-                    className="h-2.5 w-2.5 shrink-0 bg-accent-lime"
+                    className="h-2.5 w-2.5 shrink-0 bg-accent-contrast"
                   />
                 </span>
               ))}
@@ -144,7 +144,7 @@ export function InteractiveMarquee() {
       </div>
 
       {/* Row 2 — Moves Right */}
-      <div className="mt-3 overflow-hidden border-t border-bg-primary/15 pt-3 sm:mt-4 sm:pt-4">
+      <div className="mt-3 overflow-hidden border-t border-text-contrast/15 pt-3 sm:mt-4 sm:pt-4">
         <div
           ref={trackBRef}
           className="flex w-max items-center will-change-transform"
@@ -158,12 +158,12 @@ export function InteractiveMarquee() {
               {SECONDARY_PHRASES.map((phrase) => (
                 <span
                   key={`${copyIdx}-${phrase}`}
-                  className="inline-flex items-center font-display text-xs font-medium uppercase tracking-[0.22em] text-bg-primary/65 sm:text-sm"
+                  className="inline-flex items-center font-display text-xs font-medium uppercase tracking-[0.22em] text-text-contrast/65 sm:text-sm"
                 >
                   <span className="px-5 sm:px-7">{phrase}</span>
                   <span
                     aria-hidden="true"
-                    className="text-accent-lime"
+                    className="text-accent-contrast"
                   >
                     —
                   </span>

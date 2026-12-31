@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { studioConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const navLinks = [
   { label: "Work", href: "#work", id: "work" },
@@ -116,8 +117,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Availability + CTA */}
-        <div className="hidden items-center gap-6 md:flex">
+        {/* Right: Availability + Theme Toggle + CTA */}
+        <div className="hidden items-center gap-4 md:flex lg:gap-5">
           <div className="hidden items-center gap-2.5 lg:flex">
             <span
               aria-hidden="true"
@@ -128,6 +129,8 @@ export function Navbar() {
             </span>
           </div>
 
+          <ThemeToggle />
+
           <Button
             href="#contact"
             variant="primary"
@@ -137,17 +140,20 @@ export function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-11 w-11 items-center justify-center border border-border-hairline text-text-primary transition-colors duration-200 hover:border-text-primary active:scale-95 md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Controls: Theme Toggle + Menu Toggle */}
+        <div className="flex items-center gap-2.5 md:hidden">
+          <ThemeToggle className="h-11 w-11" />
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center border border-border-hairline text-text-primary transition-colors duration-200 hover:border-text-primary active:scale-95"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation Drawer with smooth expand/collapse */}

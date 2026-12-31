@@ -93,11 +93,11 @@ export function HeroScrollTransition() {
       aria-label="Studio visual interlude"
       className="relative overflow-hidden border-b border-border-hairline bg-bg-primary py-12 sm:py-16 lg:py-24"
     >
-      {/* Dynamic ivory-to-charcoal background cross-fade */}
+      {/* Dynamic background cross-fade */}
       <div
         ref={darkLayerRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-bg-dark opacity-0"
+        className="pointer-events-none absolute inset-0 bg-bg-contrast opacity-0"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-0">
@@ -105,7 +105,7 @@ export function HeroScrollTransition() {
         <div
           ref={frameRef}
           style={{ clipPath: "inset(0% 10% 0% 10%)" }}
-          className="relative h-[46vh] min-h-[300px] max-h-[620px] w-full overflow-hidden bg-bg-dark sm:h-[58vh] lg:h-[68vh]"
+          className="relative h-[46vh] min-h-[300px] max-h-[620px] w-full overflow-hidden bg-bg-contrast sm:h-[58vh] lg:h-[68vh]"
         >
           <div
             ref={imageWrapRef}
@@ -123,16 +123,16 @@ export function HeroScrollTransition() {
           {/* Subtle dark vignette for crisp editorial typography contrast */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/70 via-bg-dark/25 to-bg-dark/35"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171816]/75 via-[#171816]/25 to-[#171816]/35"
           />
 
           {/* Scroll-Responsive Editorial Typography Overlay */}
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-            <p className="flex flex-wrap items-center justify-center gap-x-6 font-display text-[clamp(2.5rem,9vw,7.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-bg-primary/95">
+            <p className="flex flex-wrap items-center justify-center gap-x-6 font-display text-[clamp(2.5rem,9vw,7.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#f2f0e9]/95">
               <span ref={wordLeftRef} className="inline-block will-change-transform">
                 FORM
               </span>
-              <span className="inline-block text-accent-lime">/</span>
+              <span className="inline-block text-accent-contrast">/</span>
               <span ref={wordRightRef} className="inline-block will-change-transform">
                 SHIFT
               </span>
@@ -142,12 +142,12 @@ export function HeroScrollTransition() {
           {/* Bottom Emerging Caption */}
           <div
             ref={captionRef}
-            className="pointer-events-none absolute right-5 bottom-5 left-5 flex items-center justify-between gap-4 border-t border-bg-primary/25 pt-3 sm:right-8 sm:bottom-6 sm:left-8 lg:right-12 lg:left-12"
+            className="pointer-events-none absolute right-5 bottom-5 left-5 flex items-center justify-between gap-4 border-t border-[#f2f0e9]/25 pt-3 sm:right-8 sm:bottom-6 sm:left-8 lg:right-12 lg:left-12"
           >
-            <span className="font-display text-[10px] uppercase tracking-[0.18em] text-bg-primary/80">
+            <span className="font-display text-[10px] uppercase tracking-[0.18em] text-[#f2f0e9]/80">
               STUDIO INTERLUDE / 2026
             </span>
-            <span className="font-display text-[10px] uppercase tracking-[0.18em] text-accent-lime">
+            <span className="font-display text-[10px] uppercase tracking-[0.18em] text-accent-contrast">
               SCROLL TO EXPLORE CAPABILITIES ↓
             </span>
           </div>

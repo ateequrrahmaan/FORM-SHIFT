@@ -40,7 +40,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </span>
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center border border-border-hairline text-text-primary transition-colors duration-200 group-hover:border-text-primary group-hover:bg-accent-lime"
+            className="flex h-8 w-8 items-center justify-center border border-border-hairline text-text-primary transition-colors duration-200 group-hover:border-text-primary group-hover:bg-accent-lime group-hover:text-[#171816]"
           >
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
